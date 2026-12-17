@@ -1,0 +1,10 @@
+shard,endpoint,req/detik,rata-rata (ms),p99 (ms),gagal
+1,/customers/7,2951.8,6.28,13,0
+1,/customers,1567.4,12.26,22,0
+1,/products,2301.74,8.19,15,0
+2,/customers/7,2475.4,7.58,14,0
+2,/customers,1290.41,15.02,25,0
+2,/products,2435.54,7.72,13,0
+3,/customers/7,2650.4,7.05,13,0
+3,/customers,1156.47,16.79,29,0
+3,/products,2481.81,7.56,13,0

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXO TICKET | Your Universe, Your Stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f7f6fc;
+  --card:#fff;
+  --ink:#19152d;
+  --muted:#77738e;
+  --line:#e9e6f2;
+  --purple:#7661e8;
+  --violet:#a35cdd;
+  --pink:#e96ba5;
+  --soft:#f1edff;
+  --grad:linear-gradient(120deg,#7661e8 0%,#a35cdd 55%,#e96ba5 100%);
+  --shadow:0 18px 48px rgba(40,28,91,.09);
+  --shadow-hover:0 24px 60px rgba(77,54,151,.17);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  min-height:100vh;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+.hidden{display:none!important}
+
+/* Navigasi */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(233,230,242,.85)}
+.nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:4px;font-size:22px;color:var(--ink);line-height:1}
+.brand span{color:var(--purple);font-size:9px;display:block;letter-spacing:2.5px;margin-top:7px}
+.nav-links{display:flex;gap:6px;align-items:center;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.7px}
+.nav-links a{padding:11px 15px;border-radius:99px;transition:.2s}
+.nav-links a:hover{background:var(--soft);color:var(--purple);transform:translateY(-1px)}
+.nav-links a.nav-admin{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(119,101,237,.25)}
+.nav-links a.nav-admin:hover{color:#fff;box-shadow:0 12px 26px rgba(119,101,237,.35)}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);color:var(--ink);padding:10px 13px;border-radius:12px}
+
+/* Halaman utama */
+#site,#ticketsPage,#dash{flex:1 0 auto}
+.hero{min-height:640px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 25%,rgba(164,103,236,.56),transparent 30%),radial-gradient(ellipse at 73% 80%,rgba(229,91,161,.28),transparent 34%),linear-gradient(120deg,#17132e,#29204d 58%,#46316f)}
+.hero:before{content:'';position:absolute;width:480px;height:480px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:8%;top:10%;box-shadow:0 0 0 36px rgba(255,255,255,.025),0 0 0 82px rgba(255,255,255,.02)}
+.hero:after{content:'EXO';position:absolute;right:3%;bottom:-70px;font-size:clamp(170px,29vw,390px);font-weight:800;letter-spacing:-24px;color:rgba(255,255,255,.08);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:650px;padding:96px 0;color:#fff}
+.eyebrow{color:var(--purple);letter-spacing:3.5px;font-size:10px;font-weight:800}
+.hero .eyebrow{color:#d6c9ff}
+.hero h1{font:800 clamp(46px,7vw,82px)/1.04 'Playfair Display',serif;margin:20px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#c7baff,#f5a6d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:rgba(255,255,255,.78);line-height:1.9;max-width:510px;margin:0 0 32px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:99px;padding:13px 22px;background:var(--grad);color:#fff;font-weight:800;font-size:11px;letter-spacing:.7px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(119,101,237,.25)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(119,101,237,.35)}
+.btn-outline{background:#fff;color:var(--purple);border-color:#d8d1ff;box-shadow:none}
+.section{padding:88px 0}
+.section.alt{background:radial-gradient(ellipse at 10% 0%,rgba(194,177,255,.2),transparent 40%),linear-gradient(145deg,#f3f0ff,#faf8ff 60%,#f1f4ff)}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head h2{font:700 clamp(32px,4vw,46px) 'Playfair Display',serif;margin:12px 0;color:var(--ink)}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.7}
+
+/* Kartu event */
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.event-card{background:var(--card);border:1px solid rgba(233,230,242,.9);border-radius:22px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;box-shadow:var(--shadow)}
+.event-card:hover{transform:translateY(-7px);border-color:#d1c8ff;box-shadow:var(--shadow-hover)}
+.poster{height:250px;position:relative;overflow:hidden;background:linear-gradient(135deg,#242047,#7562b7 60%,#d16fa9);color:#fff}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s}
+.event-card:hover .poster img{transform:scale(1.05)}
+.poster:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,14,43,.78),transparent 68%)}
+.poster-tag{position:absolute;top:16px;left:16px;z-index:2;background:rgba(255,255,255,.94);color:#725de0;border-radius:99px;padding:7px 12px;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.poster-city{position:absolute;z-index:2;bottom:17px;left:20px;font:700 30px 'Playfair Display',serif}
+.event-info{padding:22px}
+.event-date{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1px}
+.event-info h3{margin:9px 0 5px;font-size:17px}
+.event-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}
+.price{font-weight:800;font-size:15px}
+.price small{display:block;font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1px;margin-top:4px}
+.event-bottom button{padding:10px 16px;font-size:10px}
+
+/* Form pemesanan */
+.booking-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.booking-card,.info-card,.admin-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.booking-card h3,.info-card h3{font:700 25px 'Playfair Display',serif;margin:8px 0 22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:800;color:#514e6e;margin-bottom:8px}
+.field small{display:block;margin-top:6px;color:var(--purple);font-size:11px}
+.field input,.field select,.query input{width:100%;background:#faf9ff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.query input:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(119,101,237,.12)}
+.ticket-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.field .ticket-option{border:1.5px solid var(--line);border-radius:15px;padding:14px 12px;background:#fff;cursor:pointer;margin:0;transition:.2s}
+.field .ticket-option:hover{border-color:#c8bfff}
+.field .ticket-option:has(input:checked){border-color:var(--purple);background:#f4f1ff;box-shadow:0 5px 15px rgba(119,101,237,.1)}
+.ticket-option input{accent-color:var(--purple);width:auto}
+.ticket-option strong{display:block;font-size:13px;margin:8px 0 3px}
+.ticket-option small{color:var(--muted);font-size:10px;margin:0}
+.total-line{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:15px;background:linear-gradient(110deg,#f2efff,#f9eff8);font-size:13px}
+.total-line strong{color:var(--purple);font-size:21px}
+.demo{font-size:12px;color:var(--muted)}
+.full{width:100%}
+.info-card{background:linear-gradient(150deg,#fff,#f2edff);position:relative;overflow:hidden}
+.info-card:after{content:'✦';position:absolute;right:20px;top:20px;color:rgba(119,101,237,.12);font-size:72px}
+.info-card p,.info-card li{font-size:13px;color:#625f7d;line-height:1.9}
+.info-card ul{padding-left:19px}
+.notice{border-left:3px solid #bd8b35;background:#fff8e9;border-radius:10px;padding:13px 15px;color:#805c17;font-size:11px;line-height:1.8;margin-top:20px}
+
+/* Langkah pemesanan */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:30px;background:var(--card);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.step-num{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:17px;background:var(--grad);color:#fff;font:700 20px 'Playfair Display',serif;box-shadow:0 8px 20px rgba(119,101,237,.23)}
+.step h3{font-size:16px}
+.step p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+
+/* Halaman My Tickets */
+.tickets-page{min-height:82vh;padding:54px 0 90px;background:radial-gradient(ellipse at 85% 0%,rgba(163,92,224,.18),transparent 38%),var(--bg)}
+.tickets-heading{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:32px;padding:34px;background:linear-gradient(120deg,#211843,#403078 58%,#7458bd);border-radius:26px;color:#fff;box-shadow:0 20px 45px rgba(55,39,112,.22)}
+.tickets-heading .eyebrow{color:#d5c9ff}
+.tickets-heading h1{font:700 clamp(32px,5vw,46px) 'Playfair Display',serif;margin:9px 0}
+.tickets-heading p{margin:0;color:rgba(255,255,255,.76);font-size:14px}
+.tickets-heading .btn{background:#fff;color:#5e4abb;box-shadow:none}
+.ticket-list{display:grid;gap:14px;max-width:900px;margin:auto}
+.ticket-item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--violet);padding:20px 23px;border-radius:17px;display:flex;justify-content:space-between;gap:15px;align-items:center;box-shadow:var(--shadow)}
+.ticket-item small{color:var(--muted);line-height:1.8}
+.ticket-code{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:5px}
+.empty{text-align:center;padding:38px;color:var(--muted);border:1px dashed #c9c1f3;border-radius:17px;background:rgba(255,255,255,.7)}
+
+/* Dashboard admin */
+.dash{padding:42px 0 70px;min-height:85vh;background:radial-gradient(ellipse at 90% 0%,rgba(195,165,255,.21),transparent 36%),linear-gradient(180deg,#f5f2ff,#f8f8fc 42%)}
+.dash-head{background:linear-gradient(120deg,#211843,#403078 58%,#7458bd);color:#fff;border-radius:26px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 20px 45px rgba(55,39,112,.25);position:relative;overflow:hidden}
+.dash-head:after{content:'✦';position:absolute;right:29%;top:-65px;font-size:230px;color:rgba(255,255,255,.055);pointer-events:none}
+.dash-head>div,.dash-actions{position:relative;z-index:1}
+.dash-head h1{font:700 36px 'Playfair Display',serif;margin:8px 0}
+.dash-head p{margin:0;font-size:13px;color:rgba(255,255,255,.76)}
+.dash-head .eyebrow{color:#d5c9ff}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dash-head .btn{background:#fff;color:#5e4abb;box-shadow:none}
+.dash-head .btn:hover{box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.dash-head .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.stat{padding:23px;background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);border-top:4px solid var(--purple);transition:transform .2s}
+.stat:hover{transform:translateY(-3px)}
+.stat:nth-child(2){border-top-color:var(--violet)}
+.stat:nth-child(3){border-top-color:#35b999}
+.stat small{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}
+.stat strong{display:block;font-size:27px;margin-top:9px;color:var(--ink)}
+#health .stat strong{font-size:17px}
+.sub{font-size:15px;margin:30px 0 0}
+.tabs{display:flex;gap:8px;margin:28px 0 14px;overflow-x:auto;padding-bottom:3px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:99px;padding:11px 18px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
+.tabs button:hover{border-color:#c9c0f6;color:var(--purple)}
+.tabs button.on{background:#211843;border-color:#211843;color:#fff;box-shadow:0 7px 18px rgba(33,24,67,.18)}
+.admin-card h3{margin:0 0 17px;font-size:17px}
+.query{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.query input{width:120px}
+.table-wrap{overflow:auto;border-radius:13px;border:1px solid var(--line)}
+.scroll{max-height:440px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px;background:#fff}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line)}
+th{color:#6552d1;background:#f3f0ff;font-size:10px;letter-spacing:1px;text-transform:uppercase;position:sticky;top:0}
+td{color:#514e6e}
+tr:hover td{background:#faf9ff}
+td[data-v="BERHASIL"]{color:#0f8a68;font-weight:800}
+td[data-v="GAGAL"]{color:#c02646;font-weight:800}
+
+/* Footer dan modal */
+.footer{margin-top:auto;padding:38px 0;border-top:1px solid var(--line);background:#fff;text-align:center;color:var(--muted);font-size:11px}
+.footer strong{letter-spacing:4px;color:var(--ink);font-size:16px;display:block;margin-bottom:8px}
+.modal{position:fixed;inset:0;background:rgba(20,16,45,.62);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.show{display:flex}
+.modal-box{width:min(480px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;padding:32px;text-align:center;box-shadow:0 25px 80px rgba(18,12,47,.3)}
+.modal-box h3{font:700 29px 'Playfair Display',serif;color:var(--purple)}
+.modal-box p{color:#625f7d;font-size:13px;line-height:1.8}
+.modal-actions{display:flex;gap:10px;justify-content:center;margin-top:22px}
+
+@media(max-width:900px){
+  .event-grid{grid-template-columns:1fr 1fr}
+  .booking-wrap{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:rgba(255,255,255,.98);padding:18px 4%;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(30,20,70,.1)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 15px}
+  .menu-btn{display:block}
+}
+@media(max-width:560px){
+  .event-grid,.steps,.ticket-options,.admin-stats{grid-template-columns:1fr}
+  .hero{min-height:560px}
+  .hero-content{padding:75px 0}
+  .hero h1{font-size:clamp(44px,13vw,66px)}
+  .section{padding:65px 0}
+  .section-head{margin-bottom:30px}
+  .ticket-item{align-items:flex-start;flex-direction:column}
+  .brand{font-size:19px}
+  .booking-card,.info-card,.admin-card,.dash-head{padding:21px}
+  .dash{padding-top:25px}
+  .dash-head h1{font-size:30px}
+  .dash-actions{width:100%}
+  .dash-actions .btn{flex:1}
+  .tickets-heading{align-items:flex-start;flex-direction:column;padding:24px}
+  .tickets-heading .btn{width:100%}
+  .query input{width:100%}
+  .query .btn{flex:1}
+  .modal-box{padding:25px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">EXO<span>YOUR UNIVERSE, YOUR STAGE</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#events">EVENTS</a>
+      <a href="#booking">BOOK TICKET</a>
+      <a href="#mytickets">MY TICKETS</a>
+      <a class="nav-admin" href="#admin">DASHBOARD ADMIN</a>
+    </div>
+    <button class="menu-btn" aria-label="Buka menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<main id="site">
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">THE WORLD TOUR EXPERIENCE</div>
+        <h1>Your Universe,<br><em>Your Stage.</em></h1>
+        <p>One night, endless memories. Rasakan pengalaman konser yang tak terlupakan dan amankan tiketmu untuk menjadi bagian dari momen spesial bersama EXO.</p>
+        <a class="btn" href="#events">EXPLORE EVENTS&nbsp; ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">CHOOSE YOUR DESTINATION</div>
+        <h2>Upcoming Events</h2>
+        <p>Pilih kota dan jadilah bagian dari perjalanan ini.</p>
+      </div>
+      <div class="event-grid" id="eventGrid"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="booking">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">SECURE YOUR SPOT</div>
+        <h2>Book Your Ticket</h2>
+        <p>Lengkapi data pemesanan untuk mendapatkan e-ticket.</p>
+      </div>
+
+      <div class="booking-wrap">
+        <div class="booking-card">
+          <h3>Booking Details</h3>
+          <form id="bookingForm">
+            <div class="field">
+              <label for="buyerId">ID Pelanggan (1-300)</label>
+              <input id="buyerId" type="number" min="1" max="300" value="7" required>
+              <small id="buyerInfo"></small>
+            </div>
+
+            <div class="field">
+              <label for="eventSelect">Pilih Event</label>
+              <select id="eventSelect" required>
+                <option value="">-- Pilih Kota --</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Kategori Tiket</label>
+              <div class="ticket-options">
+                <label class="ticket-option"><input type="radio" name="ticketType" value="VIP" checked><strong>VIP</strong><small>Rp3.500.000</small></label>
+                <label class="ticket-option"><input type="radio" name="ticketType" value="CAT 1"><strong>CAT 1</strong><small>Rp2.500.000</small></label>
+                <label class="ticket-option"><input type="radio" name="ticketType" value="CAT 2"><strong>CAT 2</strong><small>Rp1.750.000</small></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ticketQty">Jumlah Tiket (maks. 4)</label>
+              <input id="ticketQty" type="number" min="1" max="4" value="1" required>
+            </div>
+
+            <div class="total-line">
+              <span>Total Pembayaran</span>
+              <strong id="totalPrice">Rp3.500.000</strong>
+            </div>
+
+            <p class="demo"><label><input type="checkbox" id="fail"> Mode demo: gagalkan pembayaran</label></p>
+            <button class="btn full" type="submit">CONFIRM BOOKING</button>
+          </form>
+        </div>
+
+        <aside class="info-card">
+          <div class="eyebrow">TICKET INFORMATION</div>
+          <h3>Make It Memorable.</h3>
+          <p>Pastikan data yang kamu masukkan sudah benar. Setelah pemesanan berhasil, e-ticket akan tersimpan di menu <b>My Tickets</b>.</p>
+          <ul>
+            <li>Pilih kota konser yang ingin dikunjungi.</li>
+            <li>Pilih kategori dan jumlah tiket.</li>
+            <li>Simpan kode booking sebagai bukti pemesanan.</li>
+            <li>Pesanan disimpan di database terdistribusi (3 shard).</li>
+          </ul>
+          <div class="notice">Website ini merupakan simulasi/proyek akademik. Seluruh jadwal, harga, dan transaksi hanya data contoh, bukan penjualan tiket resmi EXO atau SM Entertainment.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">SIMPLE PROCESS</div>
+        <h2>How To Book</h2>
+        <p>Tiga langkah mudah untuk mendapatkan tiket.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><h3>Choose Event</h3><p>Pilih kota konser yang ingin kamu datangi dari daftar event yang tersedia.</p></div>
+        <div class="step"><div class="step-num">02</div><h3>Book Ticket</h3><p>Isi data diri, tentukan kategori tiket, lalu konfirmasi pemesanan.</p></div>
+        <div class="step"><div class="step-num">03</div><h3>Get E-Ticket</h3><p>E-ticket dan kode booking akan tersimpan di menu My Tickets.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="ticketsPage" class="tickets-page hidden">
+  <div class="container">
+    <div class="tickets-heading">
+      <div>
+        <div class="eyebrow">YOUR BOOKINGS</div>
+        <h1>My Tickets</h1>
+        <p>Semua tiket yang kamu pesan dari browser ini.</p>
+      </div>
+      <a class="btn" href="#home">← KEMBALI KE HOME</a>
+    </div>
+    <div class="ticket-list" id="myTicketList"></div>
+  </div>
+</main>
+
+<main id="dash" class="dash hidden">
+  <div class="container">
+    <div class="dash-head">
+      <div>
+        <div class="eyebrow">MANAGEMENT AREA</div>
+        <h1>Admin Dashboard</h1>
+        <p>Kelola dan pantau data pemesanan tiket.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn ghost" href="#home">← KEMBALI</a>
+        <button class="btn" onclick="renderAdmin()">↻ MUAT ULANG</button>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat"><small>🧾 PESANAN BERHASIL</small><strong id="statBookings">-</strong></div>
+      <div class="stat"><small>🎟️ TIKET TERJUAL</small><strong id="statTickets">-</strong></div>
+      <div class="stat"><small>💰 PENDAPATAN</small><strong id="statSales">-</strong></div>
+    </div>
+
+    <h3 class="sub">Status Shard</h3>
+    <div class="admin-stats" id="health"></div>
+
+    <div class="tabs">
+      <button class="on" data-tab="tabOrders">Semua Transaksi</button>
+      <button data-tab="tabStock">Stok per Tiket</button>
+      <button data-tab="tabQuery">Query Terdistribusi</button>
+    </div>
+
+    <div class="admin-card tab" id="tabOrders">
+      <h3>Semua Transaksi</h3>
+      <div class="table-wrap scroll" id="orderTable"></div>
+    </div>
+
+    <div class="admin-card tab hidden" id="tabStock">
+      <h3>Stok per Tiket</h3>
+      <div class="table-wrap scroll" id="stockTable"></div>
+    </div>
+
+    <div class="admin-card tab hidden" id="tabQuery">
+      <h3>Query Terdistribusi</h3>
+      <div class="query">
+        <input id="find" type="number" value="7" aria-label="ID Pelanggan">
+        <button class="btn" onclick="one()">SATU SHARD</button>
+        <button class="btn" onclick="every()">SCATTER-GATHER</button>
+        <button class="btn" onclick="stats()">AGREGASI</button>
+      </div>
+      <div class="table-wrap scroll" id="out"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <strong>EXO TICKET</strong>
+    <div>Your Universe, Your Stage.</div>
+    <p>© 2026 EXO Ticket — Academic Project Simulation</p>
+  </div>
+</footer>
+
+<div class="modal" id="successModal">
+  <div class="modal-box">
+    <div class="eyebrow">BOOKING CONFIRMED</div>
+    <h3>You're In!</h3>
+    <p id="successMessage"></p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">GREAT, THANK YOU</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const rupiah=n=>'Rp'+Number(n).toLocaleString('id-ID');
+
+const get=async u=>{
+  const r=await fetch(u),j=await r.json();
+  if(!r.ok)throw new Error(j.error+' '+(j.detail||''));
+  return j;
+};
+
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;'
+}[c]));
+
+const table=a=>a.length
+  ?'<table><tr>'+Object.keys(a[0]).map(k=>`<th>${k.replace('_',' ')}</th>`).join('')+'</tr>'+
+    a.map(x=>'<tr>'+Object.values(x).map(v=>`<td data-v="${esc(v)}">${esc(v)}</td>`).join('')+'</tr>').join('')+
+    '</table>'
+  :'<p>Belum ada data.</p>';
+
+const err=e=>`<p style="color:#c02646">${esc(e.message)}</p>`;
+
+let concerts=[],mem=[];
+try{
+  mem=JSON.parse(localStorage.getItem('exoTickets')||'[]');
+}catch(e){}
+
+const cityPhotoQueries={
+  jakarta:'Jakarta Indonesia skyline',
+  bandung:'Bandung Indonesia cityscape',
+  surabaya:'Surabaya Indonesia skyline'
+};
+const photoCache=new Map();
+
+async function cityPhoto(city){
+  const key=city.toLowerCase();
+  if(photoCache.has(key))return photoCache.get(key);
+
+  const query=cityPhotoQueries[key]||`${city} Indonesia skyline`;
+  const url=new URL('https://commons.wikimedia.org/w/api.php');
+  url.search=new URLSearchParams({
+    action:'query',
+    generator:'search',
+    gsrsearch:query,
+    gsrnamespace:'6',
+    gsrwhat:'text',
+    gsrlimit:'10',
+    prop:'imageinfo',
+    iiprop:'url',
+    iiurlwidth:'1000',
+    format:'json',
+    origin:'*'
+  });
+
+  try{
+    const response=await fetch(url);
+    if(!response.ok)throw new Error('Foto kota tidak tersedia.');
+    const data=await response.json();
+    const pages=Object.values(data.query?.pages||{});
+    const image=pages.find(page=>page.thumbnail?.source)?.thumbnail?.source||'';
+    photoCache.set(key,image);
+    return image;
+  }catch(error){
+    photoCache.set(key,'');
+    return '';
+  }
+}
+
+const type=()=>document.querySelector('input[name="ticketType"]:checked').value;
+const picked=()=>concerts.find(k=>k.city===$('eventSelect').value&&k.category===type());
+const day=d=>new Date(d).toLocaleDateString('id-ID',{dateStyle:'long'});
+
+async function load(){
+  try{
+    concerts=(await get('/products')).data;
+  }catch(e){
+    $('eventGrid').innerHTML=err(e);
+    return;
+  }
+
+  const cities=[...new Set(concerts.map(k=>k.city))];
+  const cards=await Promise.all(cities.map(async c=>{
+    const k=concerts.find(x=>x.city===c);
+    const image=await cityPhoto(c);
+
+    return `<article class="event-card">
+      <div class="poster">
+        ${image?`<img src="${esc(image)}" alt="Pemandangan kota ${esc(c)}" loading="lazy">`:''}
+        <span class="poster-tag">SIMULATED EVENT</span>
+        <div class="poster-city">${esc(c.toUpperCase())}</div>
+      </div>
+      <div class="event-info">
+        <div class="event-date">${day(k.show_date)}</div>
+        <h3>${esc(k.venue)}</h3>
+        <div class="event-bottom">
+          <div class="price">${rupiah(Math.min(...concerts.filter(x=>x.city===c).map(x=>x.price)))}<small>STARTING FROM</small></div>
+          <button class="btn" onclick="chooseEvent('${esc(c)}')">BOOK NOW</button>
+        </div>
+      </div>
+    </article>`;
+  }));
+
+  $('eventGrid').innerHTML=cards.join('');
+  $('eventSelect').innerHTML='<option value="">-- Pilih Kota --</option>'+
+    cities.map(c=>`<option>${esc(c)}</option>`).join('');
+}
+
+function chooseEvent(c){
+  $('eventSelect').value=c;
+  $('booking').scrollIntoView();
+  updateTotal();
+}
+
+function updateTotal(){
+  const q=Math.max(1,Math.min(4,+$('ticketQty').value||1));
+  $('ticketQty').value=q;
+  const k=picked();
+  $('totalPrice').textContent=rupiah(
+    (k?k.price:{VIP:3500000,'CAT 1':2500000,'CAT 2':1750000}[type()])*q
+  );
+}
+
+async function who(){
+  try{
+    const c=await get('/customers/'+$('buyerId').value);
+    $('buyerInfo').textContent=`${c.name}, saldo ${rupiah(c.balance)} (shard ${c.shard})`;
+  }catch(e){
+    $('buyerInfo').textContent=e.message;
+  }
+}
+
+$('bookingForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const k=picked();
+  if(!k)return alert('Pilih kota dulu.');
+
+  const qty=+$('ticketQty').value;
+  let title='Transaksi gagal',body;
+
+  try{
+    const r=await fetch('/orders',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        customerId:+$('buyerId').value,
+        concertId:k.id,
+        qty,
+        simulateFail:$('fail').checked
+      })
+    });
+    const j=await r.json();
+
+    body=(j.error?`<b>${esc(j.error)}</b><br>`:'')+
+      (j.steps||[]).map(s=>`${s.ok?'✅':'❌'} ${esc(s.text)}`).join('<br>');
+
+    if(r.ok){
+      title="You're In!";
+      mem.unshift({
+        code:j.orderId.slice(0,8).toUpperCase(),
+        city:k.city,
+        venue:k.venue,
+        date:day(k.show_date),
+        cat:k.category,
+        qty,
+        total:j.total,
+        id:$('buyerId').value
+      });
+      try{
+        localStorage.setItem('exoTickets',JSON.stringify(mem));
+      }catch(x){}
+    }
+  }catch(x){
+    body=err(x);
+  }
+
+  document.querySelector('#successModal h3').textContent=title;
+  document.querySelector('#successModal .eyebrow').textContent='STATUS SAGA';
+  $('successMessage').innerHTML=body;
+  $('successModal').classList.add('show');
+  renderMyTickets();
+  who();
+});
+
+function renderMyTickets(){
+  $('myTicketList').innerHTML=mem.length
+    ?mem.map(b=>`<div class="ticket-item">
+      <div>
+        <div class="ticket-code">${b.code}</div>
+        <strong>${b.city} · ${b.cat}</strong><br>
+        <small>${b.date} · ${b.venue}<br>Pelanggan ${b.id} · ${b.qty} tiket</small>
+      </div>
+      <strong>${rupiah(b.total)}</strong>
+    </div>`).join('')
+    :'<div class="empty">Belum ada tiket yang dipesan.</div>';
+}
+
+function closeModal(){
+  $('successModal').classList.remove('show');
+}
+
+const fill=async(id,f)=>{
+  try{
+    $(id).innerHTML=await f();
+  }catch(e){
+    $(id).innerHTML=err(e);
+  }
+};
+
+const one=()=>fill('out',async()=>table([
+  await get('/customers/'+$('find').value)
+]));
+
+const every=()=>fill('out',async()=>{
+  const r=await get('/customers');
+  return `<p>${r.shard_ditanya} shard ditanya, ${r.data.length} akun digabung</p>`+table(r.data);
+});
+
+const stats=()=>fill('out',async()=>table(await get('/stats')));
+
+async function renderAdmin(){
+  fill('health',async()=>(await get('/health')).map((s,i)=>
+    `<div class="stat"><small>SHARD ${i}</small><strong>${s.up?'🟢 '+s.n+' akun':'🔴 Mati'}</strong></div>`
+  ).join(''));
+
+  fill('stockTable',async()=>table(await get('/admin/stock')));
+
+  for(const i of ['statBookings','statTickets','statSales']){
+    $(i).textContent='-';
+  }
+
+  fill('orderTable',async()=>{
+    const o=await get('/admin/orders');
+    const ok=o.filter(x=>x.status==='BERHASIL');
+    $('statBookings').textContent=ok.length;
+    $('statTickets').textContent=ok.reduce((a,x)=>a+x.qty,0);
+    $('statSales').textContent=rupiah(ok.reduce((a,x)=>a+x.total,0));
+    return table(o);
+  });
+}
+
+document.querySelectorAll('input[name="ticketType"]').forEach(x=>
+  x.addEventListener('change',updateTotal)
+);
+$('ticketQty').addEventListener('input',updateTotal);
+$('eventSelect').addEventListener('change',updateTotal);
+$('buyerId').addEventListener('change',who);
+
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(p=>
+    p.classList.toggle('hidden',p.id!==b.dataset.tab)
+  );
+}));
+
+function route(){
+  const admin=location.hash==='#admin';
+  const tickets=location.hash==='#mytickets';
+
+  $('site').classList.toggle('hidden',admin||tickets);
+  $('dash').classList.toggle('hidden',!admin);
+  $('ticketsPage').classList.toggle('hidden',!tickets);
+  $('navLinks').classList.remove('open');
+
+  document.title=admin
+    ?'Dashboard Admin | EXO TICKET'
+    :tickets
+      ?'My Tickets | EXO TICKET'
+      :'EXO TICKET | Your Universe, Your Stage';
+
+  if(admin){
+    window.scrollTo({top:0,behavior:'instant'});
+    renderAdmin();
+  }else if(tickets){
+    window.scrollTo({top:0,behavior:'instant'});
+    renderMyTickets();
+  }else{
+    const target=location.hash&&$(location.hash.slice(1));
+    if(target)target.scrollIntoView();
+  }
+}
+
+window.addEventListener('hashchange',route);
+
+load().then(()=>route());
+renderMyTickets();
+updateTotal();
+who();
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+name: tiket-exo
+x-db: &db
+  image: mysql:8.4
+  environment: { MYSQL_ROOT_PASSWORD: secret, MYSQL_DATABASE: tiket }
+  healthcheck: { test: ["CMD", "mysqladmin", "ping", "-h127.0.0.1", "-psecret"], interval: 5s, retries: 30 }
+services:
+  shard0: { <<: *db, ports: ["3321:3306"], volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql", "d0:/var/lib/mysql"] }
+  shard1: { <<: *db, ports: ["3322:3306"], volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql", "d1:/var/lib/mysql"] }
+  shard2: { <<: *db, ports: ["3323:3306"], volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql", "d2:/var/lib/mysql"] }
+volumes: { d0: , d1: , d2: }
